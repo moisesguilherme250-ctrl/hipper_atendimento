@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento ao Funcionário - Hipper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="login-section" class="section active">
+            <div class="header">
+                <img src="assistant.png" alt="Assistente" class="assistant-avatar">
+                <h1>Bem-vindo ao Atendimento Hipper</h1>
+                <p>Por favor, identifique-se para continuar</p>
+            </div>
+            
+            <div class="chat-box">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message">
+                        <img src="assistant.png" alt="Bot" class="message-avatar">
+                        <div class="message-bubble">
+                            <p>Olá! Sou o Tony, seu assistente virtual. Por favor, informe seu primeiro nome:</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" class="chat-input" placeholder="Digite aqui...">
+                    <button id="send-btn" class="send-btn">➤</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="menu-section" class="section">
+            <div class="header">
+                <img src="assistant.png" alt="Assistente" class="assistant-avatar">
+                <h1>Olá, <span id="employee-name"></span>!</h1>
+                <p>Crachá Nº <span id="employee-badge"></span></p>
+            </div>
+            
+            <div class="menu-options">
+                <div class="option-card" id="notifications-option">
+                    <div class="option-icon">🔔</div>
+                    <h3>Notificações <span id="notification-badge" class="notification-badge hidden">0</span></h3>
+                    <p>Ver suas notificações</p>
+                </div>
+
+                <div class="option-card" id="atestado-option">
+                    <div class="option-icon">📄</div>
+                    <h3>Atestado</h3>
+                    <p>Enviar atestado médico</p>
+                </div>
+
+                <div class="option-card" id="beneficios-option">
+                    <div class="option-icon">💳</div>
+                    <h3>Benefícios</h3>
+                    <p>Consultar Cartão Bee e Produção</p>
+                </div>
+
+                <div class="option-card" id="duvidas-option">
+                    <div class="option-icon">❓</div>
+                    <h3>Dúvidas</h3>
+                    <p>Enviar suas dúvidas</p>
+                </div>
+            </div>
+            
+            <button id="logout-btn" class="logout-btn">Sair</button>
+        </div>
+
+        <div id="notifications-section" class="section">
+            <div class="header-with-back">
+                <button id="back-notifications" class="back-btn">←</button>
+                <img src="assistant.png" alt="Assistente" class="assistant-avatar-small">
+                <h2>Notificações</h2>
+            </div>
+            
+            <div class="notifications-container" id="notifications-container">
+            </div>
+        </div>
+
+        <div id="atestado-section" class="section">
+            <div class="header-with-back">
+                <button id="back-atestado" class="back-btn">←</button>
+                <img src="assistant.png" alt="Assistente" class="assistant-avatar-small">
+                <h2>Atestado Médico</h2>
+            </div>
+            
+            <div class="chat-style-form">
+                <div class="bot-message-box">
+                    <img src="assistant.png" alt="Bot" class="message-avatar">
+                    <div class="message-bubble">
+                        <p>Por favor, envie a foto do seu atestado e informe o motivo da ausência:</p>
+                    </div>
+                </div>
+
+                <form id="atestado-form">
+                    <div class="form-group">
+                        <label for="motivo-ausencia">Motivo da Ausência:</label>
+                        <select id="motivo-ausencia" required>
+                            <option value="">Selecione...</option>
+                            <option value="doenca">Doença</option>
+                            <option value="acidente-trabalho">Acidente de Trabalho</option>
+                            <option value="consulta-medica">Consulta Médica</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="data-inicio">Data de Início:</label>
+                        <input type="date" id="data-inicio" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="data-fim">Data de Fim:</label>
+                        <input type="date" id="data-fim" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="arquivo-atestado" class="file-label">
+                            <span class="file-icon">📷</span>
+                            <span id="file-name">Clique para anexar foto do atestado</span>
+                        </label>
+                        <input type="file" id="arquivo-atestado" accept="image/*,.pdf" required style="display: none;">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Enviar Atestado</button>
+                </form>
+                
+                <div id="atestado-response" class="bot-response hidden">
+                    <img src="assistant.png" alt="Bot" class="message-avatar">
+                    <div class="message-bubble success">
+                        <p><strong>Obrigado!</strong></p>
+                        <p id="atestado-message"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="beneficios-section" class="section">
+            <div class="header-with-back">
+                <button id="back-beneficios" class="back-btn">←</button>
+                <img src="assistant.png" alt="Assistente" class="assistant-avatar-small">
+                <h2>Benefícios</h2>
+            </div>
+
+            <div class="beneficios-cards">
+                <div class="beneficio-card" id="cartao-bee-card">
+                    <div class="beneficio-icon">🐝</div>
+                    <h3>Cartão Bee</h3>
+                    <p>Consultar status do benefício</p>
+                </div>
+
+                <div class="beneficio-card" id="producao-card">
+                    <div class="beneficio-icon">⚙️</div>
+                    <h3>Produção</h3>
+                    <p>Consultar status do benefício</p>
+                </div>
+            </div>
+
+            <div id="beneficio-details" class="chat-style-form hidden">
+                <div class="bot-message-box">
+                    <img src="assistant.png" alt="Bot" class="message-avatar">
+                    <div class="message-bubble" id="beneficio-status">
+                    </div>
+                </div>
+                <button id="voltar-beneficios" class="back-to-menu-btn">Voltar aos Benefícios</button>
+            </div>
+        </div>
+
+        <div id="duvidas-section" class="section">
+            <div class="header-with-back">
+                <button id="back-duvidas" class="back-btn">←</button>
+                <img src="assistant.png" alt="Assistente" class="assistant-avatar-small">
+                <h2>Dúvidas</h2>
+            </div>
+            
+            <div class="chat-style-form">
+                <div class="bot-message-box">
+                    <img src="assistant.png" alt="Bot" class="message-avatar">
+                    <div class="message-bubble">
+                        <p>Deixe sua dúvida abaixo. Enviaremos a resposta por email:</p>
+                    </div>
+                </div>
+
+                <form id="duvidas-form">
+                    <div class="form-group">
+                        <label for="email-funcionario">Seu Email:</label>
+                        <input type="email" id="email-funcionario" placeholder="seu.email@exemplo.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assunto-duvida">Assunto:</label>
+                        <input type="text" id="assunto-duvida" placeholder="Resumo da sua dúvida" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem-duvida">Sua Dúvida:</label>
+                        <textarea id="mensagem-duvida" rows="5" placeholder="Descreva sua dúvida detalhadamente..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Enviar Dúvida</button>
+                </form>
+                
+                <div id="duvida-response" class="bot-response hidden">
+                    <img src="assistant.png" alt="Bot" class="message-avatar">
+                    <div class="message-bubble success">
+                        <p><strong>Dúvida enviada com sucesso!</strong></p>
+                        <p>Você receberá a resposta no email informado em breve.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-section" class="section">
+            <div class="admin-header">
+                <img src="assistant.png" alt="Assistente" class="assistant-avatar">
+                <h1>Painel Administrativo</h1>
+                <p id="admin-name"></p>
+                <button id="admin-logout" class="logout-btn">Sair</button>
+            </div>
+
+            <div id="admin-greeting" class="admin-greeting">
+                <button id="play-audio" class="play-audio-btn">🔊 Ouvir Saudação</button>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3 id="total-messages">0</h3>
+                    <p>Mensagens Hoje</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="atestado-count">0</h3>
+                    <p>Atestados</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="duvidas-count">0</h3>
+                    <p>Dúvidas</p>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="mensagens">📧 Mensagens</button>
+                <button class="tab-btn" data-tab="funcionarios">👥 Funcionários</button>
+                <button class="tab-btn" data-tab="configuracoes">⚙️ Configurações</button>
+            </div>
+
+            <div id="tab-mensagens" class="tab-content active">
+                <div class="messages-toolbar">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="todas">Todas</button>
+                        <button class="filter-btn" data-filter="atestados">Atestados</button>
+                        <button class="filter-btn" data-filter="duvidas">Dúvidas</button>
+                    </div>
+                    <button id="delete-all-btn" class="delete-all-btn">🗑️ Apagar Todas</button>
+                </div>
+                <div id="messages-list" class="messages-list"></div>
+            </div>
+
+            <div id="tab-funcionarios" class="tab-content">
+                <div class="funcionarios-header">
+                    <button id="add-funcionario-btn" class="add-btn">+ Adicionar Funcionário</button>
+                    
+                    <div class="search-box">
+                        <input type="text" id="search-funcionario" placeholder="🔍 Pesquisar por crachá ou nome..." />
+                        <button id="clear-search" class="clear-search-btn hidden">✕</button>
+                    </div>
+                </div>
+                
+                <div id="add-funcionario-form" class="admin-form hidden">
+                    <h3>Novo Funcionário</h3>
+                    <input type="text" id="novo-nome" placeholder="Nome completo" required>
+                    <input type="text" id="novo-cracha" placeholder="Número do crachá" required>
+                    <select id="novo-tipo">
+                        <option value="funcionario">Funcionário</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                    <div class="form-buttons">
+                        <button id="save-funcionario" class="save-btn">Salvar</button>
+                        <button id="cancel-funcionario" class="cancel-btn">Cancelar</button>
+                    </div>
+                </div>
+
+                <div id="funcionarios-list" class="funcionarios-list"></div>
+            </div>
+
+            <div id="tab-configuracoes" class="tab-content">
+                <div class="config-section">
+                    <h3>Áudio Automático</h3>
+                    <p>Configure a reprodução automática do áudio ao entrar no painel:</p>
+                    
+                    <div class="toggle-container">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="auto-audio-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="toggle-label" id="toggle-label-text">Áudio automático ativado</span>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>Dias de Atendimento Médico</h3>
+                    <p>Selecione os dias em que o médico estará presente:</p>
+                    
+                    <div class="week-selector">
+                        <h4>Semana Atual</h4>
+                        <div class="days-grid" id="current-week"></div>
+                    </div>
+
+                    <div class="week-selector">
+                        <h4>Próxima Semana</h4>
+                        <div class="days-grid" id="next-week"></div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button id="save-config" class="save-btn">Salvar Configurações</button>
+                        <button id="reset-medical-days-btn" class="danger-btn" style="margin-top:0;">🗑️ Limpar Dias do Médico</button>
+                    </div>
+                </div>
+
+                <div class="config-section danger-section">
+                    <h3>⚠️ Resetar Faltas</h3>
+                    <p>Zera as faltas de <strong>todos</strong> os funcionários de uma vez.</p>
+                    <button id="reset-all-absences-btn" class="danger-btn">🔄 Zerar Todas as Faltas</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
